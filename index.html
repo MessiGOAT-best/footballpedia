@@ -3,8 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="logo.png">
-<title>⚽ Footballpedia</title>
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<title>Footballpedia – A–Z Football Player Encyclopedia</title>
+<meta name="description" content="Footballpedia is an A–Z encyclopedia of more than 380,000 football players, active and retired. Search any player to see their photo, birth year, country and Wikipedia bio.">
+<link rel="canonical" href="https://www.footballpedia.app/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Footballpedia">
+<meta property="og:title" content="Footballpedia – A–Z Football Player Encyclopedia">
+<meta property="og:description" content="Search more than 380,000 football players, active and retired.">
+<meta property="og:url" content="https://www.footballpedia.app/">
+<meta property="og:image" content="https://www.footballpedia.app/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Footballpedia","alternateName":"Footballpedia.app","url":"https://www.footballpedia.app/","image":"https://www.footballpedia.app/logo.png","description":"An A–Z encyclopedia of more than 380,000 football players.","potentialAction":{"@type":"SearchAction","target":"https://www.footballpedia.app/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Footballpedia","url":"https://www.footballpedia.app/","logo":"https://www.footballpedia.app/logo.png"}
+</script>
 <style>
   :root { --bg:#07122b; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.12); --txt:#eef3fb; --mut:#98a8c4; --acc:#2fcf8a; }
   * { box-sizing:border-box; }
@@ -55,6 +73,7 @@
   <div class="letters" id="letters"></div>
   <div id="status"></div>
   <div id="grid"></div>
+  <noscript><p>Footballpedia lists more than 380,000 football players from A to Z. Enable JavaScript to search them.</p></noscript>
   <button id="more" hidden>더 보기</button>
 </div>
 <div id="modal"><div class="sheet"><button id="x" aria-label="닫기">×</button><div id="detail"></div></div></div>
@@ -194,7 +213,8 @@ async function openDetail(p){
   $('x').onclick = ()=>$('modal').classList.remove('open');
   $('modal').onclick = e=>{ if(e.target.id==='modal') $('modal').classList.remove('open'); };
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') $('modal').classList.remove('open'); });
-  showTop();
+  const q0 = new URLSearchParams(location.search).get('q');
+  if (q0){ $('q').value=q0; search(q0); } else showTop();
 })();
 </script>
 </body>
