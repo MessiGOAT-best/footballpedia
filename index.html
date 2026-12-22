@@ -3,31 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="logo.png">
 <title>⚽ Footballpedia</title>
 <style>
-  :root { --bg:#0f1b14; --card:#17271d; --line:#264232; --txt:#e8f3ec; --mut:#8fae9b; --acc:#3ddc84; }
+  :root { --bg:#07122b; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.12); --txt:#eef3fb; --mut:#98a8c4; --acc:#2fcf8a; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--txt); }
-  header { padding:28px 16px 12px; text-align:center; }
-  h1 { margin:0 0 4px; font-size:2rem; }
+  body { margin:0; min-height:100vh; font-family:"Pretendard",system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo",sans-serif; color:var(--txt);
+    background:
+      radial-gradient(900px 500px at 12% -8%, rgba(15,155,90,.26), transparent 60%),
+      radial-gradient(800px 520px at 95% 0%, rgba(60,100,220,.24), transparent 60%),
+      linear-gradient(180deg,#0a1a3c 0%,#07122b 55%,#050c1e 100%) fixed; }
+  header { padding:40px 16px 18px; text-align:center; }
+  .logo { width:108px; height:108px; padding:10px; border-radius:50%; background:#fff; box-shadow:0 10px 36px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.08); }
+  h1 { margin:16px 0 6px; font-size:2.1rem; letter-spacing:-.02em; font-weight:800; }
   .sub { color:var(--mut); font-size:.95rem; }
   .wrap { max-width:1000px; margin:0 auto; padding:0 16px 48px; }
-  #q { width:100%; padding:14px 16px; font-size:1.05rem; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--txt); outline:none; }
-  #q:focus { border-color:var(--acc); }
+  #q { width:100%; padding:15px 18px; font-size:1.05rem; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.07); color:var(--txt); outline:none; backdrop-filter:blur(8px); transition:border-color .2s, box-shadow .2s; }
+  #q::placeholder { color:var(--mut); }
+  #q:focus { border-color:var(--acc); box-shadow:0 0 0 4px rgba(47,207,138,.16); }
   .letters { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0; justify-content:center; }
-  .letters button { min-width:34px; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--txt); cursor:pointer; }
+  .letters button { min-width:34px; padding:6px 9px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--txt); cursor:pointer; transition:all .15s; }
   .letters button.on, .letters button:hover { background:var(--acc); color:#04130a; border-color:var(--acc); }
   #status { color:var(--mut); margin:8px 2px; font-size:.9rem; }
   #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; cursor:pointer; }
-  .card:hover { border-color:var(--acc); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 15px; cursor:pointer; transition:transform .15s, border-color .15s, background .15s; }
+  .card:hover { border-color:var(--acc); background:rgba(255,255,255,.09); transform:translateY(-2px); }
   .card b { display:block; margin-bottom:4px; }
   .card span { color:var(--mut); font-size:.85rem; }
   #more { display:block; margin:18px auto; padding:10px 22px; border-radius:10px; border:1px solid var(--acc); background:transparent; color:var(--acc); cursor:pointer; font-size:1rem; }
   #more[hidden] { display:none; }
-  #modal { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; padding:16px; }
+  #modal { position:fixed; inset:0; background:rgba(3,8,22,.75); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:16px; }
   #modal.open { display:flex; }
-  .sheet { background:var(--card); border:1px solid var(--line); border-radius:16px; max-width:560px; width:100%; max-height:90vh; overflow:auto; padding:20px; position:relative; }
+  .sheet { background:#0d1d42; border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.5); max-width:560px; width:100%; max-height:90vh; overflow:auto; padding:20px; position:relative; }
   .sheet img { float:left; width:150px; max-height:200px; object-fit:cover; border-radius:10px; margin:0 16px 8px 0; }
   .sheet h2 { margin:0 0 4px; }
   .sheet .meta { color:var(--mut); margin-bottom:10px; }
@@ -39,7 +46,8 @@
 </head>
 <body>
 <header>
-  <h1>⚽ Footballpedia</h1>
+  <img class="logo" src="logo.png" alt="Footballpedia logo">
+  <h1>Footballpedia</h1>
   <div class="sub" id="total">축구 선수 A–Z 백과사전</div>
 </header>
 <div class="wrap">
