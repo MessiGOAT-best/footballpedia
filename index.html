@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,6 +42,17 @@
   .letters { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0; justify-content:center; }
   .letters button { min-width:34px; padding:6px 9px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--txt); cursor:pointer; transition:all .15s; }
   .letters button.on, .letters button:hover { background:var(--acc); color:#04130a; border-color:var(--acc); }
+  .ai { margin:14px 0 4px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+  .ai h3 { margin:0 0 8px; font-size:1rem; }
+  .ai .row { display:flex; gap:8px; }
+  .ai input[type=text], .ai input[type=password] { flex:1; min-width:0; padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.07); color:var(--txt); outline:none; font-size:.98rem; }
+  .ai input:focus { border-color:var(--acc); }
+  .ai button { padding:10px 16px; border-radius:10px; border:0; background:var(--acc); color:#04130a; font-weight:700; cursor:pointer; }
+  .ai button:disabled { opacity:.5; cursor:wait; }
+  .ai small { display:block; margin-top:8px; color:var(--mut); }
+  .ai small a { color:var(--acc); }
+  #keybox { margin-top:10px; }
+  #keybox[hidden] { display:none; }
   #status { color:var(--mut); margin:8px 2px; font-size:.9rem; }
   #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 15px; cursor:pointer; transition:transform .15s, border-color .15s, background .15s; }
@@ -66,18 +77,30 @@
 <header>
   <img class="logo" src="logo.png" alt="Footballpedia logo">
   <h1>Footballpedia</h1>
-  <div class="sub" id="total">축구 선수 A–Z 백과사전</div>
+  <div class="sub" id="total">An A–Z encyclopedia of football players</div>
 </header>
 <div class="wrap">
-  <input id="q" type="search" placeholder="선수 이름 검색 (예: Messi, Son Heung-min)" autocomplete="off">
+  <input id="q" type="search" placeholder="Search a player by name (e.g. Messi, Son Heung-min)" autocomplete="off">
+  <div class="ai">
+    <h3>✨ Ask Gemini</h3>
+    <div class="row">
+      <input id="aiq" type="text" placeholder="Describe a player, e.g. “Brazilian striker who won the 2002 World Cup with a famous haircut”" autocomplete="off">
+      <button id="aigo">Find</button>
+    </div>
+    <div class="row" id="keybox" hidden>
+      <input id="aikey" type="password" placeholder="Paste your Gemini API key" autocomplete="off">
+      <button id="aisave">Save</button>
+    </div>
+    <small>Powered by Google Gemini. You use your own free API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It is saved only in this browser and sent only to Google. <a href="#" id="aireset">Change key</a></small>
+  </div>
   <div class="letters" id="letters"></div>
   <div id="status"></div>
   <div id="grid"></div>
   <noscript><p>Footballpedia lists more than 380,000 football players from A to Z. Enable JavaScript to search them.</p></noscript>
-  <button id="more" hidden>더 보기</button>
+  <button id="more" hidden>Show more</button>
 </div>
-<div id="modal"><div class="sheet"><button id="x" aria-label="닫기">×</button><div id="detail"></div></div></div>
-<footer>선수 정보: <a href="https://www.wikipedia.org/">Wikipedia</a> · <a href="https://www.wikidata.org/">Wikidata</a>, 사진: Wikimedia Commons. 이 사이트는 이들과 관련이 없습니다.</footer>
+<div id="modal"><div class="sheet"><button id="x" aria-label="Close">×</button><div id="detail"></div></div></div>
+<footer>Player facts: <a href="https://www.wikipedia.org/">Wikipedia</a> · <a href="https://www.wikidata.org/">Wikidata</a>. Photos: Wikimedia Commons. This site is not affiliated with them.</footer>
 
 <script>
 const FP = { data:{}, meta:null, add(k,v){ this.data[k]=v; if(k==='meta') this.meta=v; } };
@@ -128,19 +151,19 @@ function render(reset){
 }
 
 async function showTop(){
-  $('status').textContent = '불러오는 중…';
+  $('status').textContent = 'Loading…';
   await loadScript('top');
   list = parse('top');
-  $('status').textContent = '인기 선수 TOP '+list.length;
+  $('status').textContent = 'Most popular players – top '+list.length;
   render(true);
 }
 async function showLetter(L){
   const my = ++token;
-  $('status').textContent = L+' 불러오는 중…';
-  try { await loadScript(L); } catch(e){ $('status').textContent='불러오기 실패'; return; }
+  $('status').textContent = 'Loading '+L+'…';
+  try { await loadScript(L); } catch(e){ $('status').textContent='Failed to load'; return; }
   if (my!==token) return;
   list = parse(L).sort(byPop);
-  $('status').textContent = L+' · '+list.length.toLocaleString()+'명 (인기순)';
+  $('status').textContent = L+' · '+list.length.toLocaleString()+' players (most popular first)';
   render(true);
 }
 async function search(text){
@@ -148,13 +171,13 @@ async function search(text){
   const t = text.trim();
   if (!t) return showTop();
   const key = keyFor(t[0]);
-  $('status').textContent = '검색 중…';
-  try { await Promise.all([loadScript(key), loadScript('top')]); } catch(e){ $('status').textContent='불러오기 실패'; return; }
+  $('status').textContent = 'Searching…';
+  try { await Promise.all([loadScript(key), loadScript('top')]); } catch(e){ $('status').textContent='Failed to load'; return; }
   if (my!==token) return;
   const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const n = norm(t);
   const seen = new Set();
-  // 이미 불러온 모든 파일에서 이름에 포함된 선수를 찾는다
+  // look through every file loaded so far for names containing the text
   list = [];
   Object.keys(FP.data).forEach(k=>{
     if (k==='meta') return;
@@ -164,7 +187,7 @@ async function search(text){
     const ap = norm(a.name).startsWith(n)?1:0, bp = norm(b.name).startsWith(n)?1:0;
     return bp-ap || byPop(a,b);
   });
-  $('status').textContent = '“'+t+'” 검색 결과 '+list.length.toLocaleString()+'명 (이름이 “'+key+'”로 시작하는 선수 위주)';
+  $('status').textContent = list.length.toLocaleString()+' results for “'+t+'” (mainly players whose name starts with “'+key+'”)';
   render(true);
 }
 
@@ -173,8 +196,8 @@ async function openDetail(p){
   el.innerHTML = '';
   const h = document.createElement('h2'); h.textContent = p.name;
   const m = document.createElement('div'); m.className='meta';
-  m.textContent = [p.born && p.born+'년생', p.country].filter(Boolean).join(' · ');
-  const body = document.createElement('div'); body.textContent = '불러오는 중…';
+  m.textContent = [p.born && 'Born '+p.born, p.country].filter(Boolean).join(' · ');
+  const body = document.createElement('div'); body.textContent = 'Loading…';
   el.append(h, m, body);
   $('modal').classList.add('open');
   try {
@@ -188,28 +211,85 @@ async function openDetail(p){
       const w = await (await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title))).json();
       if (w.thumbnail){ const img=document.createElement('img'); img.src=w.thumbnail.source; img.alt=p.name; el.insertBefore(img, h); }
       if (w.extract){ const e=document.createElement('p'); e.textContent=w.extract; body.appendChild(e); }
-      const a=document.createElement('a'); a.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(title); a.target='_blank'; a.rel='noopener'; a.textContent='Wikipedia에서 보기 →';
+      const a=document.createElement('a'); a.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(title); a.target='_blank'; a.rel='noopener'; a.textContent='Read on Wikipedia →';
       body.appendChild(a);
     } else {
-      const a=document.createElement('a'); a.href='https://www.wikidata.org/wiki/Q'+p.id; a.target='_blank'; a.rel='noopener'; a.textContent='Wikidata에서 보기 →';
+      const a=document.createElement('a'); a.href='https://www.wikidata.org/wiki/Q'+p.id; a.target='_blank'; a.rel='noopener'; a.textContent='View on Wikidata →';
       body.appendChild(a);
     }
-  } catch(e){ body.textContent = '상세 정보를 불러오지 못했습니다.'; }
+  } catch(e){ body.textContent = 'Could not load the details.'; }
 }
 
-// 초기화
+// ---- Gemini: describe a player, get names, look them up in the list ----
+const GEMINI_MODEL = 'gemini-flash-latest';
+const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+async function askGemini(desc, key){
+  const prompt = 'You identify football (soccer) players. From the description below, return the 5 most likely players, best match first. '
+    + 'Use each player\'s full name as written on English Wikipedia. Description: ' + desc;
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body: JSON.stringify({
+      contents:[{parts:[{text:prompt}]}],
+      generationConfig:{responseMimeType:'application/json',
+        responseSchema:{type:'ARRAY',items:{type:'STRING'}}}
+    })
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP '+r.status));
+  const txt = j.candidates && j.candidates[0] && j.candidates[0].content.parts[0].text;
+  const arr = JSON.parse(txt);
+  if (!Array.isArray(arr)) throw new Error('Unexpected answer');
+  return arr.map(String).slice(0,5);
+}
+async function findByAI(){
+  const desc = $('aiq').value.trim();
+  if (!desc) return;
+  const key = localStorage.getItem('fp_gemini_key');
+  if (!key){ $('keybox').hidden = false; $('aikey').focus(); $('status').textContent = 'Paste your Gemini API key first.'; return; }
+  const my = ++token;
+  $('aigo').disabled = true; $('status').textContent = 'Asking Gemini…';
+  try {
+    const names = await askGemini(desc, key);
+    const keys = [...new Set(names.map(n=>keyFor(n[0])))];
+    await Promise.all(keys.map(loadScript));
+    if (my!==token) return;
+    const found = [];
+    names.forEach(n=>{
+      const nn = norm(n);
+      let hits = [];
+      keys.forEach(k=>{ parse(k).forEach(p=>{ if (norm(p.name)===nn) hits.push(p); }); });
+      hits.sort(byPop);
+      if (hits[0] && !found.includes(hits[0])) found.push(hits[0]);
+    });
+    list = found;
+    $('status').textContent = found.length
+      ? 'Gemini suggests: ' + names.join(', ') + ' · ' + found.length + ' found in Footballpedia'
+      : 'Gemini suggested ' + names.join(', ') + ', but none of them are in the list.';
+    render(true);
+  } catch(e){
+    $('status').textContent = 'Gemini error: ' + e.message;
+    if (/API key|API_KEY|permission|403|400/i.test(e.message)) $('keybox').hidden = false;
+  } finally { $('aigo').disabled = false; }
+}
+
+// start up
 (async function(){
   await loadScript('meta');
-  $('total').textContent = '전 세계 축구 선수 '+FP.meta.total.toLocaleString()+'명 · A–Z 백과사전';
+  $('total').textContent = FP.meta.total.toLocaleString()+' football players from around the world · A–Z encyclopedia';
   const box = $('letters');
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').concat(['other']).forEach(L=>{
-    const b = document.createElement('button'); b.textContent = L==='other'?'기타':L;
+    const b = document.createElement('button'); b.textContent = L==='other'?'Other':L;
     b.onclick = ()=>{ $('q').value=''; [...box.children].forEach(x=>x.classList.remove('on')); b.classList.add('on'); showLetter(L); };
     box.appendChild(b);
   });
   let timer;
   $('q').addEventListener('input', e=>{ clearTimeout(timer); [...box.children].forEach(x=>x.classList.remove('on')); timer=setTimeout(()=>search(e.target.value),250); });
   $('more').onclick = ()=>render(false);
+  $('aigo').onclick = findByAI;
+  $('aiq').addEventListener('keydown', e=>{ if(e.key==='Enter') findByAI(); });
+  $('aisave').onclick = ()=>{ const k=$('aikey').value.trim(); if(k){ localStorage.setItem('fp_gemini_key',k); $('aikey').value=''; $('keybox').hidden=true; $('status').textContent='Key saved. Describe a player and press Find.'; } };
+  $('aireset').onclick = e=>{ e.preventDefault(); localStorage.removeItem('fp_gemini_key'); $('keybox').hidden=false; $('aikey').focus(); };
   $('x').onclick = ()=>$('modal').classList.remove('open');
   $('modal').onclick = e=>{ if(e.target.id==='modal') $('modal').classList.remove('open'); };
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') $('modal').classList.remove('open'); });
