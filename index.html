@@ -24,278 +24,727 @@
 {"@context":"https://schema.org","@type":"Organization","name":"Footballpedia","url":"https://www.footballpedia.app/","logo":"https://www.footballpedia.app/logo.png"}
 </script>
 <style>
-  :root { --bg:#07122b; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.12); --txt:#eef3fb; --mut:#98a8c4; --acc:#2fcf8a; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; font-family:"Pretendard",system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo",sans-serif; color:var(--txt);
-    background:
-      radial-gradient(900px 500px at 12% -8%, rgba(15,155,90,.26), transparent 60%),
-      radial-gradient(800px 520px at 95% 0%, rgba(60,100,220,.24), transparent 60%),
-      linear-gradient(180deg,#0a1a3c 0%,#07122b 55%,#050c1e 100%) fixed; }
-  header { padding:40px 16px 18px; text-align:center; }
-  .logo { width:108px; height:108px; padding:10px; border-radius:50%; background:#fff; box-shadow:0 10px 36px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.08); }
-  h1 { margin:16px 0 6px; font-size:2.1rem; letter-spacing:-.02em; font-weight:800; }
-  .sub { color:var(--mut); font-size:.95rem; }
-  .wrap { max-width:1000px; margin:0 auto; padding:0 16px 48px; }
-  #q { width:100%; padding:15px 18px; font-size:1.05rem; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.07); color:var(--txt); outline:none; backdrop-filter:blur(8px); transition:border-color .2s, box-shadow .2s; }
-  #q::placeholder { color:var(--mut); }
-  #q:focus { border-color:var(--acc); box-shadow:0 0 0 4px rgba(47,207,138,.16); }
-  .letters { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0; justify-content:center; }
-  .letters button { min-width:34px; padding:6px 9px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--txt); cursor:pointer; transition:all .15s; }
-  .letters button.on, .letters button:hover { background:var(--acc); color:#04130a; border-color:var(--acc); }
-  .ai { margin:14px 0 4px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
-  .ai h3 { margin:0 0 8px; font-size:1rem; }
-  .ai .row { display:flex; gap:8px; }
-  .ai input[type=text], .ai input[type=password] { flex:1; min-width:0; padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.07); color:var(--txt); outline:none; font-size:.98rem; }
-  .ai input:focus { border-color:var(--acc); }
-  .ai button { padding:10px 16px; border-radius:10px; border:0; background:var(--acc); color:#04130a; font-weight:700; cursor:pointer; }
-  .ai button:disabled { opacity:.5; cursor:wait; }
-  .ai small { display:block; margin-top:8px; color:var(--mut); }
-  .ai small a { color:var(--acc); }
-  #keybox { margin-top:10px; }
-  #keybox[hidden] { display:none; }
-  #status { color:var(--mut); margin:8px 2px; font-size:.9rem; }
-  #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 15px; cursor:pointer; transition:transform .15s, border-color .15s, background .15s; }
-  .card:hover { border-color:var(--acc); background:rgba(255,255,255,.09); transform:translateY(-2px); }
-  .card b { display:block; margin-bottom:4px; }
-  .card span { color:var(--mut); font-size:.85rem; }
-  #more { display:block; margin:18px auto; padding:10px 22px; border-radius:10px; border:1px solid var(--acc); background:transparent; color:var(--acc); cursor:pointer; font-size:1rem; }
-  #more[hidden] { display:none; }
-  #modal { position:fixed; inset:0; background:rgba(3,8,22,.75); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:16px; }
-  #modal.open { display:flex; }
-  .sheet { background:#0d1d42; border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.5); max-width:560px; width:100%; max-height:90vh; overflow:auto; padding:20px; position:relative; }
-  .sheet img { float:left; width:150px; max-height:200px; object-fit:cover; border-radius:10px; margin:0 16px 8px 0; }
-  .sheet h2 { margin:0 0 4px; }
-  .sheet .meta { color:var(--mut); margin-bottom:10px; }
-  .sheet a { color:var(--acc); }
-  #x { position:absolute; top:8px; right:12px; background:none; border:0; color:var(--txt); font-size:1.6rem; cursor:pointer; }
-  footer { text-align:center; color:var(--mut); font-size:.8rem; padding:20px 16px; }
-  footer a { color:var(--mut); }
+:root {
+  --bg: #F8FAFC; --card: #FFFFFF; --text: #0F172A; --muted: #475569;
+  --line: #CBD5E1; --control: #64748B; --green: #166534; --green-dark: #14532D; --soft: #DCFCE7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 system-ui, sans-serif; overflow-wrap: break-word; }
+[hidden] { display: none !important; }
+a { color: var(--green); }
+h1, h2, .logo { font-family: Georgia, serif; line-height: 1.2; }
+h1 { font-size: 40px; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 16px 0 4px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+.top { position: sticky; top: 0; z-index: 2; height: 64px; padding: 0 24px; background: var(--green); display: flex; align-items: center; justify-content: space-between; }
+.top :focus-visible { outline-color: #fff; }
+.logo { color: #fff; font-size: 24px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo img { width: 40px; height: 40px; padding: 3px; border-radius: 50%; background: #fff; }
+#keybox { margin-top: 8px; }
+.hint { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 24px; min-height: 70vh; }
+footer { max-width: 1120px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+button, input { font: inherit; min-height: 52px; border-radius: 8px; border: 1px solid var(--control); background: var(--card); color: var(--text); padding: 0 16px; }
+button { cursor: pointer; transition: background-color .15s, border-color .15s; }
+button:hover { border-color: var(--green); }
+.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.primary:hover { background: var(--green-dark); }
+
+.lead, #status, .muted { color: var(--muted); }
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.search-row { display: flex; gap: 8px; }
+.search-row input { flex: 1; min-width: 0; }
+#letters { display: flex; flex-wrap: wrap; gap: 4px; margin: 24px 0 8px; }
+#letters button { min-width: 52px; padding: 0 8px; }
+#letters [aria-pressed=true] { background: var(--soft); color: var(--green); border-color: var(--green); font-weight: 700; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.row { display: flex; gap: 16px; align-items: center; height: 100%; min-height: 88px; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; transition: border-color .15s; }
+.row:hover { border-color: var(--green); }
+.row b { display: block; line-height: 1.3; }
+.row small { color: var(--muted); font-size: 14px; }
+.row div:last-child { min-width: 0; }
+.pic { flex: none; width: 72px; height: 72px; border-radius: 8px; overflow: hidden; background: var(--soft); color: var(--green); display: grid; place-items: center; font: 700 24px Georgia, serif; }
+.pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+#more { height: 1px; }
+
+.back { display: inline-flex; align-items: center; min-height: 52px; }
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "title info" "text info"; grid-template-rows: auto 1fr; column-gap: 48px; }
+.title { grid-area: title; }
+.text { grid-area: text; }
+.text p { max-width: 680px; }
+.info { grid-area: info; align-self: start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.info > .pic { width: 100%; height: auto; min-height: 200px; border-radius: 0; font-size: 48px; }
+.info > .pic img { height: auto; max-height: 460px; object-fit: contain; }
+.credit { font-size: 14px; line-height: 1.4; color: var(--muted); margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+dl { margin: 0; padding: 8px 16px; }
+dl div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; padding: 4px 0; }
+dt { color: var(--muted); font-size: 14px; line-height: 28px; }
+dd { margin: 0; }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.tiles li { flex: 1 1 130px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; color: var(--muted); font-size: 14px; }
+.tiles b { display: block; color: var(--text); font: 700 30px/1.2 Georgia, serif; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 16px; }
+caption { text-align: left; font-weight: 700; padding: 8px 0; }
+th, td { text-align: left; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 14px; }
+.num { text-align: right; padding-right: 0; width: 64px; }
+.years { width: 120px; }
+.honours { padding-left: 24px; margin: 0; }
+
+
+@media (max-width: 959px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page { display: block; }
+  .info { margin-top: 16px; }
+}
+@media (max-width: 639px) {
+  main { padding: 24px 16px; } .top { padding: 0 16px; }
+  h1 { font-size: 30px; } h2 { font-size: 22px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .search-row { flex-direction: column; }
+  .search-row input { flex: none; }
+  .years { width: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header>
-  <img class="logo" src="logo.png" alt="Footballpedia logo">
-  <h1>Footballpedia</h1>
-  <div class="sub" id="total">An A–Z encyclopedia of football players</div>
+<header class="top">
+  <a class="logo" href="#" data-go="/"><img src="logo.png" alt="">Footballpedia</a>
 </header>
-<div class="wrap">
-  <input id="q" type="search" placeholder="Search a player by name (e.g. Messi, Son Heung-min)" autocomplete="off">
-  <div class="ai">
-    <h3>✨ Ask Gemini</h3>
-    <div class="row">
-      <input id="aiq" type="text" placeholder="Describe a player, e.g. “Brazilian striker who won the 2002 World Cup with a famous haircut”" autocomplete="off">
-      <button id="aigo">Find</button>
+
+<main id="home">
+  <h1>The football player encyclopedia</h1>
+  <p class="lead" id="total"></p>
+  <form id="search" role="search">
+    <label for="q">Find a player</label>
+    <div class="search-row">
+      <input id="q" type="search" autocomplete="off" maxlength="200" placeholder="A name, or &#34;Brazilian who won 3 World Cups&#34;">
+      <button class="primary" type="submit">Search with Gemini</button>
     </div>
-    <div class="row" id="keybox" hidden>
-      <input id="aikey" type="password" placeholder="Paste your Gemini API key" autocomplete="off">
-      <button id="aisave">Save</button>
+    <div class="search-row" id="keybox" hidden>
+      <input id="key" type="password" aria-label="Gemini API key" autocomplete="off" placeholder="Paste your Gemini API key">
+      <button type="button" id="keysave">Save key</button>
     </div>
-    <small>Powered by Google Gemini. You use your own free API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It is saved only in this browser and sent only to Google. <a href="#" id="aireset">Change key</a></small>
-  </div>
-  <div class="letters" id="letters"></div>
-  <div id="status"></div>
-  <div id="grid"></div>
-  <noscript><p>Footballpedia lists more than 380,000 football players from A to Z. Enable JavaScript to search them.</p></noscript>
-  <button id="more" hidden>Show more</button>
-</div>
-<div id="modal"><div class="sheet"><button id="x" aria-label="Close">×</button><div id="detail"></div></div></div>
-<footer>Player facts: <a href="https://www.wikipedia.org/">Wikipedia</a> · <a href="https://www.wikidata.org/">Wikidata</a>. Photos: Wikimedia Commons. This site is not affiliated with them.</footer>
+    <p class="hint">AI search uses your own free key from <a target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">Google AI Studio</a>. It is saved only in this browser and sent only to Google. <a href="#" id="keyreset">Change key</a></p>
+  </form>
+  <nav id="letters" aria-label="Jump to a letter"></nav>
+  <p id="status" role="status"></p>
+  <section id="results" hidden></section>
+  <section id="dictionary"></section>
+  <div id="more"></div>
+</main>
 
-<script>
-const FP = { data:{}, meta:null, add(k,v){ this.data[k]=v; if(k==='meta') this.meta=v; } };
-const PAGE = 60;
-let list = [], shown = 0, token = 0;
-const $ = id => document.getElementById(id);
+<main id="player" hidden></main>
 
-function loadScript(key){
-  return new Promise((res,rej)=>{
-    if (FP.data[key]) return res();
-    const s = document.createElement('script');
-    s.src = 'data/'+key+'.js';
-    s.onload = res; s.onerror = ()=>rej(new Error(key));
-    document.head.appendChild(s);
-  });
-}
-function parse(key){
-  const raw = FP.data[key];
-  if (typeof raw !== 'string') return [];
-  return raw.split('\n').map(l=>{
-    const p = l.split('\t');
-    return { name:p[0], id:p[1], born:p[2], country:FP.meta.countries[+p[3]] || '', links:+p[4]||0 };
-  });
-}
-const byPop = (a,b)=> b.links-a.links;
-function keyFor(ch){
-  const c = ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
-  return /^[A-Z]$/.test(c) ? c : 'other';
-}
+<footer>
+  Player facts come from <a target="_blank" rel="noopener" href="https://www.wikidata.org/">Wikidata</a> and <a target="_blank" rel="noopener" href="https://en.wikipedia.org/">Wikipedia</a>. Photos come from <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/">Wikimedia Commons</a>. Footballpedia is not connected to them.
+</footer>
+<script>(function (config) {
+  "use strict";
 
-function render(reset){
-  const grid = $('grid');
-  if (reset){ grid.innerHTML=''; shown=0; }
-  const frag = document.createDocumentFragment();
-  list.slice(shown, shown+PAGE).forEach(p=>{
-    const d = document.createElement('div');
-    d.className = 'card';
-    const b = document.createElement('b'); b.textContent = p.name;
-    const s = document.createElement('span');
-    s.textContent = [p.born, p.country].filter(Boolean).join(' · ') || ' ';
-    d.append(b, s);
-    d.onclick = ()=>openDetail(p);
-    frag.appendChild(d);
-  });
-  grid.appendChild(frag);
-  shown = Math.min(list.length, shown+PAGE);
-  $('more').hidden = shown >= list.length;
-}
+  const WIKIDATA = "https://www.wikidata.org/w/api.php";
+  const WIKIPEDIA = "https://en.wikipedia.org/w/api.php";
+  const COMMONS = "https://commons.wikimedia.org/w/api.php";
+  const PAGE = 60; 
 
-async function showTop(){
-  $('status').textContent = 'Loading…';
-  await loadScript('top');
-  list = parse('top');
-  $('status').textContent = 'Most popular players – top '+list.length;
-  render(true);
-}
-async function showLetter(L){
-  const my = ++token;
-  $('status').textContent = 'Loading '+L+'…';
-  try { await loadScript(L); } catch(e){ $('status').textContent='Failed to load'; return; }
-  if (my!==token) return;
-  list = parse(L).sort(byPop);
-  $('status').textContent = L+' · '+list.length.toLocaleString()+' players (most popular first)';
-  render(true);
-}
-async function search(text){
-  const my = ++token;
-  const t = text.trim();
-  if (!t) return showTop();
-  const key = keyFor(t[0]);
-  $('status').textContent = 'Searching…';
-  try { await Promise.all([loadScript(key), loadScript('top')]); } catch(e){ $('status').textContent='Failed to load'; return; }
-  if (my!==token) return;
-  const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  const n = norm(t);
-  const seen = new Set();
-  // look through every file loaded so far for names containing the text
-  list = [];
-  Object.keys(FP.data).forEach(k=>{
-    if (k==='meta') return;
-    parse(k).forEach(p=>{ if (!seen.has(p.id) && norm(p.name).includes(n)){ seen.add(p.id); list.push(p); } });
-  });
-  list.sort((a,b)=>{
-    const ap = norm(a.name).startsWith(n)?1:0, bp = norm(b.name).startsWith(n)?1:0;
-    return bp-ap || byPop(a,b);
-  });
-  $('status').textContent = list.length.toLocaleString()+' results for “'+t+'” (mainly players whose name starts with “'+key+'”)';
-  render(true);
-}
+  const $ = id => document.getElementById(id);
 
-async function openDetail(p){
-  const el = $('detail');
-  el.innerHTML = '';
-  const h = document.createElement('h2'); h.textContent = p.name;
-  const m = document.createElement('div'); m.className='meta';
-  m.textContent = [p.born && 'Born '+p.born, p.country].filter(Boolean).join(' · ');
-  const body = document.createElement('div'); body.textContent = 'Loading…';
-  el.append(h, m, body);
-  $('modal').classList.add('open');
-  try {
-    const wd = await (await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&props=sitelinks|descriptions&languages=en&format=json&origin=*&ids=Q'+p.id)).json();
-    const ent = wd.entities['Q'+p.id];
-    const title = ent.sitelinks && ent.sitelinks.enwiki && ent.sitelinks.enwiki.title;
-    const desc = ent.descriptions && ent.descriptions.en && ent.descriptions.en.value;
-    body.innerHTML = '';
-    if (desc){ const d=document.createElement('p'); d.textContent=desc; body.appendChild(d); }
-    if (title){
-      const w = await (await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title))).json();
-      if (w.thumbnail){ const img=document.createElement('img'); img.src=w.thumbnail.source; img.alt=p.name; el.insertBefore(img, h); }
-      if (w.extract){ const e=document.createElement('p'); e.textContent=w.extract; body.appendChild(e); }
-      const a=document.createElement('a'); a.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(title); a.target='_blank'; a.rel='noopener'; a.textContent='Read on Wikipedia →';
-      body.appendChild(a);
-    } else {
-      const a=document.createElement('a'); a.href='https://www.wikidata.org/wiki/Q'+p.id; a.target='_blank'; a.rel='noopener'; a.textContent='View on Wikidata →';
-      body.appendChild(a);
-    }
-  } catch(e){ body.textContent = 'Could not load the details.'; }
-}
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) k in node ? (node[k] = v) : node.setAttribute(k, v);
+    if (tag === "a" && /^https?:/.test(props.href) && !props["data-go"]) Object.assign(node, { target: "_blank", rel: "noopener" });
+    node.append(...children.filter(c => c !== null && c !== undefined && c !== ""));
+    return node;
+  }
 
-// ---- Gemini: describe a player, get names, look them up in the list ----
-const GEMINI_MODEL = 'gemini-flash-latest';
-const norm = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-async function askGemini(desc, key){
-  const prompt = 'You identify football (soccer) players. From the description below, return the 5 most likely players, best match first. '
-    + 'Use each player\'s full name as written on English Wikipedia. Description: ' + desc;
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent', {
-    method:'POST',
-    headers:{'Content-Type':'application/json','x-goog-api-key':key},
-    body: JSON.stringify({
-      contents:[{parts:[{text:prompt}]}],
-      generationConfig:{responseMimeType:'application/json',
-        responseSchema:{type:'ARRAY',items:{type:'STRING'}}}
-    })
-  });
-  const j = await r.json();
-  if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP '+r.status));
-  const txt = j.candidates && j.candidates[0] && j.candidates[0].content.parts[0].text;
-  const arr = JSON.parse(txt);
-  if (!Array.isArray(arr)) throw new Error('Unexpected answer');
-  return arr.map(String).slice(0,5);
-}
-async function findByAI(){
-  const desc = $('aiq').value.trim();
-  if (!desc) return;
-  const key = localStorage.getItem('fp_gemini_key');
-  if (!key){ $('keybox').hidden = false; $('aikey').focus(); $('status').textContent = 'Paste your Gemini API key first.'; return; }
-  const my = ++token;
-  $('aigo').disabled = true; $('status').textContent = 'Asking Gemini…';
-  try {
-    const names = await askGemini(desc, key);
-    const keys = [...new Set(names.map(n=>keyFor(n[0])))];
-    await Promise.all(keys.map(loadScript));
-    if (my!==token) return;
-    const found = [];
-    names.forEach(n=>{
-      const nn = norm(n);
-      let hits = [];
-      keys.forEach(k=>{ parse(k).forEach(p=>{ if (norm(p.name)===nn) hits.push(p); }); });
-      hits.sort(byPop);
-      if (hits[0] && !found.includes(hits[0])) found.push(hits[0]);
+  
+  const go = path => ({ href: config.url + "#" + path, "data-go": path });
+
+   
+
+  const FP = { files: {}, waiting: {}, add(name, value) { this.files[name] = value; } };
+  window.FP = FP; 
+
+  function loadFile(name) {
+    return FP.waiting[name] = FP.waiting[name] || new Promise((resolve, reject) => {
+      const s = el("script", { src: `${config.dataUrl}${name}.js` });
+      s.onload = () => {
+        if (!(name in FP.files)) return s.onerror();
+        const value = FP.files[name];
+        resolve(typeof value === "string" ? value.split("\n").map(toPlayer) : value);
+        delete FP.files[name];
+      };
+      s.onerror = () => { delete FP.waiting[name]; s.remove(); reject(new Error(`Could not load the player list (${name})`)); };
+      document.head.append(s);
     });
-    list = found;
-    $('status').textContent = found.length
-      ? 'Gemini suggests: ' + names.join(', ') + ' · ' + found.length + ' found in Footballpedia'
-      : 'Gemini suggested ' + names.join(', ') + ', but none of them are in the list.';
-    render(true);
-  } catch(e){
-    $('status').textContent = 'Gemini error: ' + e.message;
-    if (/API key|API_KEY|permission|403|400/i.test(e.message)) $('keybox').hidden = false;
-  } finally { $('aigo').disabled = false; }
-}
+  }
 
-// start up
-(async function(){
-  await loadScript('meta');
-  $('total').textContent = FP.meta.total.toLocaleString()+' football players from around the world · A–Z encyclopedia';
-  const box = $('letters');
-  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').concat(['other']).forEach(L=>{
-    const b = document.createElement('button'); b.textContent = L==='other'?'Other':L;
-    b.onclick = ()=>{ $('q').value=''; [...box.children].forEach(x=>x.classList.remove('on')); b.classList.add('on'); showLetter(L); };
-    box.appendChild(b);
-  });
-  let timer;
-  $('q').addEventListener('input', e=>{ clearTimeout(timer); [...box.children].forEach(x=>x.classList.remove('on')); timer=setTimeout(()=>search(e.target.value),250); });
-  $('more').onclick = ()=>render(false);
-  $('aigo').onclick = findByAI;
-  $('aiq').addEventListener('keydown', e=>{ if(e.key==='Enter') findByAI(); });
-  $('aisave').onclick = ()=>{ const k=$('aikey').value.trim(); if(k){ localStorage.setItem('fp_gemini_key',k); $('aikey').value=''; $('keybox').hidden=true; $('status').textContent='Key saved. Describe a player and press Find.'; } };
-  $('aireset').onclick = e=>{ e.preventDefault(); localStorage.removeItem('fp_gemini_key'); $('keybox').hidden=false; $('aikey').focus(); };
-  $('x').onclick = ()=>$('modal').classList.remove('open');
-  $('modal').onclick = e=>{ if(e.target.id==='modal') $('modal').classList.remove('open'); };
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape') $('modal').classList.remove('open'); });
-  const q0 = new URLSearchParams(location.search).get('q');
-  if (q0){ $('q').value=q0; search(q0); } else showTop();
-})();
+  function toPlayer(line) {
+    const [name, id, year, country, links] = line.split("\t");
+    return { name, id: "Q" + id, year, country, links: +links, folded: fold(name) };
+  }
+
+  const SPECIAL = { "ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i", "ə": "e" };
+  function fold(s) { 
+    s = s.toLowerCase();
+    if (/^[\x00-\x7f]*$/.test(s)) return s;
+    return s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[øłđðþßæœıə]/g, c => SPECIAL[c]);
+  }
+  const words = s => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+  let meta;
+  let everyone; 
+  function loadEveryone() {
+    return everyone = everyone || Promise.all(Object.keys(meta.counts).map(loadFile))
+      .then(lists => lists.flat())
+      .catch(e => { everyone = null; throw e; });
+  }
+
+   
+
+  async function api(base, params) {
+    const url = base + "?" + new URLSearchParams({ format: "json", formatversion: "2", origin: "*", ...params });
+    const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const data = await r.json();
+    if (data.error) throw new Error(data.error.info || data.error.code);
+    return data;
+  }
+
+   
+
+  const initials = name => name.split(/\s+/).map(w => [...w][0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("").toUpperCase();
+
+  function playerRow(p) {
+    const pic = el("div", { className: "pic", "aria-hidden": "true" }, initials(p.name));
+    const facts = [p.country !== "" ? meta.countries[p.country] : "", p.year ? "born " + p.year : ""].filter(Boolean).join(", ");
+    const link = el("a", { className: "row", ...go("/player/" + p.id) }, pic, el("div", {}, el("b", {}, p.name), el("small", {}, facts)));
+    link.dataset.id = p.id;
+    photoWatcher.observe(link);
+    return el("li", {}, link);
+  }
+
+  
+  let photoQueue = new Map(), photoTimer;
+  const photoWatcher = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
+      photoWatcher.unobserve(e.target);
+      const id = e.target.dataset.id;
+      photoQueue.set(id, [...(photoQueue.get(id) || []), e.target.querySelector(".pic")]);
+    }
+    clearTimeout(photoTimer);
+    photoTimer = setTimeout(fetchPhotos, 200);
+  }, { root: document, rootMargin: "300px" });
+
+  async function fetchPhotos() {
+    const all = [...photoQueue];
+    photoQueue = new Map();
+    for (let i = 0; i < all.length; i += 50) {
+      const batch = new Map(all.slice(i, i + 50));
+      try {
+        const data = await api(WIKIDATA, { action: "query", prop: "pageimages", pithumbsize: 200, pilimit: 50, titles: [...batch.keys()].join("|") });
+        for (const page of data.query.pages) if (page.thumbnail)
+          for (const pic of batch.get(page.title) || []) pic.replaceChildren(el("img", { src: page.thumbnail.source, alt: "" }));
+      } catch (e) {   }
+    }
+  }
+
+   
+
+  const list = { order: [], letter: null, players: [], shown: 0, grid: null, busy: false, run: 0 };
+  const letterName = l => l === "other" ? "#" : l;
+
+  async function openLetter(letter) {
+    list.run++;
+    Object.assign(list, { letter, players: [], shown: 0, grid: null, busy: false });
+    $("dictionary").replaceChildren();
+    markLetter(letter);
+    await showMore();
+  }
+
+  function markLetter(letter) {
+    for (const b of $("letters").children) b.setAttribute("aria-pressed", String(b.dataset.letter === letter));
+  }
+
+  async function showMore() {
+    if (list.busy || !list.letter) return;
+    const run = list.run;
+    list.busy = true;
+    try {
+      if (list.grid && list.shown >= list.players.length) { 
+        const next = list.order[list.order.indexOf(list.letter) + 1];
+        if (!next) return;
+        list.letter = next;
+        list.grid = null;
+      }
+      if (!list.grid) {
+        const players = await loadFile(list.letter);
+        if (run !== list.run) return;
+        list.players = players;
+        list.shown = 0;
+        list.grid = el("ul", { className: "grid" });
+        $("dictionary").append(el("h2", {}, `${letterName(list.letter)} `, el("small", { className: "muted" }, `${players.length.toLocaleString("en")} players`)), list.grid);
+      }
+      list.grid.append(...list.players.slice(list.shown, list.shown + PAGE).map(playerRow));
+      list.shown += PAGE;
+    } catch (e) {
+      if (run === list.run) $("status").textContent = e.message + ". Reload the page to try again.";
+      return;
+    } finally {
+      if (run === list.run) list.busy = false;
+    }
+    watchEnd();
+  }
+
+  
+  const endWatcher = new IntersectionObserver(e => { if (e.at(-1).isIntersecting && !$("home").hidden && !$("dictionary").hidden) showMore(); }, { root: document, rootMargin: "800px" });
+  function watchEnd() { endWatcher.unobserve($("more")); endWatcher.observe($("more")); }
+
+   
+
+  let searchRun = 0, typing;
+
+  function byName(players, query, limit = 60) {
+    const wanted = words(query);
+    if (!wanted.length) return [];
+    const found = [];
+    for (const p of players) {
+      if (!wanted.every(w => p.folded.includes(w))) continue;
+      const have = words(p.name);
+      const whole = wanted.filter(w => have.includes(w)).length;
+      const start = wanted.filter(w => have.some(h => h.startsWith(w))).length;
+      found.push({ p, score: (whole * 2 + start) * 15 + p.links });
+    }
+    return found.sort((a, b) => b.score - a.score).slice(0, limit).map(f => f.p);
+  }
+
+  function showResults(...sections) {
+    $("results").hidden = false;
+    $("dictionary").hidden = true;
+    $("results").replaceChildren(...sections.filter(s => s[1].length).flatMap(([title, players]) =>
+      [el("h2", {}, title), el("ul", { className: "grid" }, ...players.map(playerRow))]));
+  }
+
+  function closeSearch() {
+    searchRun++;
+    $("results").hidden = true;
+    $("results").replaceChildren();
+    $("dictionary").hidden = false;
+    $("status").textContent = "";
+    watchEnd();
+  }
+
+  async function searchNames() {
+    const query = $("q").value.trim();
+    if (!query) return closeSearch();
+    const run = ++searchRun;
+    try {
+      
+      const top = byName(await loadFile("top"), query);
+      if (run !== searchRun) return;
+      showResults(["Names that match", top]);
+      $("status").textContent = "Searching all players...";
+      const all = byName(await loadEveryone(), query);
+      if (run !== searchRun) return;
+      showResults(["Names that match", all]);
+      $("status").textContent = all.length ? `${all.length === 60 ? "Top 60" : all.length} name matches. Press Search with Gemini to ask a question.`
+        : "No names match. Press Search with Gemini to look for a nickname or a description.";
+    } catch (e) {
+      if (run === searchRun) $("status").textContent = e.message;
+    }
+  }
+
+  
+  const KEY = "fp_gemini_key";
+  function showKeybox() { $("keybox").hidden = false; $("key").focus(); }
+  async function askGemini(query) {
+    const key = localStorage.getItem(KEY);
+    if (!key) { showKeybox(); throw new Error("Paste your Gemini API key, then press Search with Gemini again."); }
+    const prompt = "You identify football (soccer) players. Return up to 8 players who match the request, best match first. "
+      + "Use each player's name as written on English Wikipedia, with the birth year. Request: " + query;
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
+      method: "POST",
+      signal: AbortSignal.timeout(70000),
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json", responseSchema: { type: "ARRAY", items: {
+          type: "OBJECT", properties: { name: { type: "STRING" }, birthYear: { type: "INTEGER" } }, required: ["name"] } } }
+      })
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      if ([400, 401, 403].includes(r.status)) showKeybox();
+      throw new Error("Gemini error: " + (data.error?.message || "HTTP " + r.status));
+    }
+    return JSON.parse(data.candidates[0].content.parts[0].text);
+  }
+
+  function matchSuggestions(players, suggestions) {
+    const found = new Map();
+    for (const s of suggestions) {
+      const name = words(s.name).join(" ");
+      const options = byName(players, s.name, 200);
+      const exact = options.filter(p => words(p.name).join(" ") === name);
+      const sameYear = l => l.filter(p => s.birthYear && p.year && Math.abs(p.year - s.birthYear) <= 1);
+      const best = [sameYear(exact), sameYear(options), exact].find(l => l.length);
+      if (best) { const p = best.reduce((a, b) => b.links > a.links ? b : a); found.set(p.id, p); }
+    }
+    return [...found.values()];
+  }
+
+  async function searchGemini() {
+    clearTimeout(typing);
+    const query = $("q").value.trim();
+    if (!query) return closeSearch();
+    const run = ++searchRun;
+    $("status").textContent = "Asking Gemini...";
+    let players = [], names = [];
+    try {
+      const answer = askGemini(query);
+      answer.catch(() => {}); 
+      players = await loadEveryone();
+      if (run !== searchRun) return;
+      names = byName(players, query);
+      showResults(["Names that match", names]);
+      const suggestions = await answer;
+      if (run !== searchRun) return;
+      const found = matchSuggestions(players, suggestions);
+      const ids = new Set(found.map(p => p.id));
+      showResults(["Found by Gemini", found], ["More names that match", names.filter(p => !ids.has(p.id))]);
+      const missing = suggestions.length - found.length;
+      $("status").textContent = found.length
+        ? `Gemini found ${found.length}. AI can be wrong, so check the player's page.${missing > 0 ? ` ${missing} more could not be matched to a page.` : ""}`
+        : "Gemini did not find a player we have a page for.";
+    } catch (e) {
+      if (run !== searchRun) return;
+      $("status").textContent = e.message;
+    }
+  }
+
+   
+
+  const parseHTML = html => new DOMParser().parseFromString(html, "text/html");
+  const clean = node => node.textContent.replace(/\[[^\]]{1,12}\]/g, "").replace(/[\u200b\ufeff]/g, "").replace(/\s+/g, " ").trim();
+
+  function parseArticle(html) {
+    const doc = parseHTML(html);
+    doc.querySelectorAll("style, script, .reference, .noprint, .mw-editsection, .mw-ext-phonos, .ext-phonos").forEach(n => n.remove());
+    doc.querySelectorAll("br").forEach(n => n.replaceWith(" "));
+    const box = doc.querySelector("table.infobox");
+    box?.querySelectorAll("li:not(:last-child)").forEach(n => n.append(", "));
+    const out = { bio: [], senior: [], youth: [], national: [], manager: [] };
+    if (box) {
+      let section = "";
+      for (const tr of box.querySelectorAll("tr")) {
+        if (tr.querySelector("table")) continue; 
+        const head = tr.querySelector("th.infobox-header") || !tr.querySelector("td") && tr.querySelector("th");
+        if (/^medal record/i.test(clean(tr))) { section = "skip"; continue; }
+        if (head) {
+          if (section === "skip" && !head.classList.contains("infobox-header")) continue;
+          const t = clean(head).toLowerCase();
+          section = /senior/.test(t) ? "senior" : /youth career/.test(t) ? "youth" : /international/.test(t) ? "national"
+            : /manager|coach/.test(t) ? "manager" : "";
+          continue;
+        }
+        if (section === "skip") continue;
+        const label = tr.querySelector("th") ? clean(tr.querySelector("th")) : "";
+        const cells = [...tr.querySelectorAll("td")].map(clean);
+        if (section) {
+          if (label === "Years" || !cells[0] && label !== "Total") continue;
+          if (!tr.querySelector("th") || /^[a-z]/i.test(label) && !/^(total|c\.|present|until|since|from|\?)/i.test(label)) continue;
+          out[section].push({ years: label, team: cells[0], apps: cells[1] || "", goals: (cells[2] || "").replace(/[()]/g, "") });
+        } else {
+          const key = { "Full name": "fullName", "Height": "height", "Position": "position", "Positions": "position", "Position(s)": "position", "Current team": "team", "Number": "number", "Place of birth": "birthPlace" }[label];
+          if (key && cells[0]) out[key] = cells[0];
+        }
+      }
+    }
+    doc.querySelectorAll("table").forEach(n => n.remove());
+    out.bio = [...doc.querySelectorAll(".mw-parser-output > p")].map(clean).filter(Boolean);
+    return out;
+  }
+
+  function parseHonours(html) {
+    const doc = parseHTML(html);
+    doc.querySelectorAll("style, script, .reference, .mw-editsection, .hatnote, table, ol.references, .reflist, h2").forEach(n => n.remove());
+    const groups = [];
+    for (const n of doc.querySelectorAll("h3, h4, h5, dt, p, li")) {
+      const copy = n.cloneNode(true);
+      copy.querySelectorAll("ul, ol, dl").forEach(x => x.remove());
+      const text = clean(copy);
+      if (!text) continue;
+      if (n.tagName === "LI") {
+        if (!groups.length) groups.push({ title: "", items: [] });
+        groups.at(-1).items.push(text);
+      } else groups.push({ title: text, items: [] });
+    }
+    return groups.filter(g => g.items.length);
+  }
+
+  const best = claims => {
+    const ok = (claims || []).filter(c => c.rank !== "deprecated" && c.mainsnak.snaktype === "value");
+    const top = ok.filter(c => c.rank === "preferred");
+    return top.length ? top : ok;
+  };
+  const value = claims => best(claims)[0]?.mainsnak.datavalue.value;
+  const qualifier = (claim, p) => claim.qualifiers?.[p]?.[0]?.datavalue?.value;
+  const yearOf = t => t && t.precision >= 9 ? t.time.slice(1, 5) : "";
+
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function readDate(t) {
+    if (!t || t.precision < 9) return null;
+    const [y, m, d] = t.time.slice(1, 11).split("-").map(Number);
+    if (t.precision >= 11) return { y, m, d, text: `${d} ${MONTHS[m - 1]} ${y}` };
+    return t.precision === 10 ? { y, m, text: `${MONTHS[m - 1]} ${y}` } : { y, text: String(y) };
+  }
+  function ageText(born, end) { 
+    if (!born || !end) return "";
+    const years = end.y - born.y;
+    if (born.d && end.d) return String(years - (end.m < born.m || end.m === born.m && end.d < born.d ? 1 : 0));
+    return `${years - 1} or ${years}`;
+  }
+
+  const number = s => /^\d[\d,]*\+?$/.test(s) ? parseInt(s.replace(/,/g, ""), 10) : null;
+  function total(rows, field) {
+    const own = rows.find(r => r.years === "Total");
+    if (own) return number(own[field]);
+    const n = rows.map(r => number(r[field]));
+    return n.length && n.every(x => x !== null) ? n.reduce((a, b) => a + b, 0) : null;
+  }
+
+  function careerTable(title, rows, numbers = true) {
+    if (!rows.length) return "";
+    const cell = (tag, text, cls = "") => el(tag, { className: cls }, text);
+    return el("table", {}, el("caption", {}, title),
+      el("thead", {}, el("tr", {}, cell("th", "Years", "years"), cell("th", "Team"), ...(numbers ? [cell("th", "Games", "num"), cell("th", "Goals", "num")] : []))),
+      el("tbody", {}, ...rows.map(r => el("tr", {}, cell("td", r.years || "?", "years"), cell("td", r.team || ""),
+        ...(numbers ? [cell("td", r.apps || "?", "num"), cell("td", r.goals || "?", "num")] : [])))));
+  }
+
+  const isNational = name => /national|olympic/i.test(name);
+
+  async function getPlayer(id) {
+    const data = await api(WIKIDATA, { action: "wbgetentities", ids: id, props: "claims|labels|descriptions|sitelinks", languages: "en|mul", sitefilter: "enwiki" });
+    const e = data.entities[id];
+    if (!e || e.missing !== undefined || !e.claims) return null;
+    const c = e.claims, title = e.sitelinks?.enwiki?.title;
+    const teams = best(c.P54).length ? (c.P54 || []).filter(x => x.rank !== "deprecated" && x.mainsnak.snaktype === "value") : [];
+    const countries = best(c.P1532?.length ? c.P1532 : c.P27);
+    const awards = best(c.P166);
+    const linked = [...teams, ...countries, ...awards, ...best(c.P413), ...best(c.P552)].map(x => x.mainsnak.datavalue.value.id);
+    const ids = [...new Set(linked)];
+    const groups = [];
+    for (let i = 0; i < ids.length; i += 50) groups.push(ids.slice(i, i + 50));
+
+    let articleFailed = false;
+    const [article, ...labels] = await Promise.all([
+      title ? api(WIKIPEDIA, { action: "parse", page: title, prop: "text", section: 0, redirects: 1 }).then(d => parseArticle(d.parse.text)).catch(() => { articleFailed = true; return null; }) : null,
+      ...groups.map(g => api(WIKIDATA, { action: "wbgetentities", ids: g.join("|"), props: "labels", languages: "en|mul" }).then(d => d.entities))
+    ]);
+    const names = Object.assign({}, ...labels);
+    const label = x => { const l = names[x.mainsnak.datavalue.value.id]?.labels; return l?.en?.value || l?.mul?.value || ""; };
+    const list = claims => [...new Set(claims.map(label).filter(Boolean))].join(", ");
+
+    const a = article || { bio: [], senior: [], youth: [], national: [], manager: [] };
+    let fromWikidata = false;
+    if (!a.senior.length && !a.national.length && teams.length) { 
+      fromWikidata = true;
+      const amount = v => v ? v.amount.replace("+", "") : "";
+      const rows = teams.map(t => {
+        const from = yearOf(qualifier(t, "P580")), to = yearOf(qualifier(t, "P582"));
+        return { from, years: from || to ? (from === to ? from : `${from || "?"}–${to}`) : "", team: label(t), apps: amount(qualifier(t, "P1350")), goals: amount(qualifier(t, "P1351")) };
+      }).filter(r => r.team).sort((x, y) => (x.from || "9999").localeCompare(y.from || "9999"));
+      a.senior = rows.filter(r => !isNational(r.team));
+      a.national = rows.filter(r => isNational(r.team));
+    }
+
+    const born = readDate(value(c.P569)), died = readDate(value(c.P570));
+    const isDead = best(c.P570).length > 0 || (c.P570 || []).some(x => x.mainsnak.snaktype === "somevalue");
+    const clubs = a.senior.filter(r => r.years !== "Total");
+    const last = clubs.at(-1);
+    const staff = /manager|coach|director|assistant|scout|president/i.test(a.team || "");
+    const ended = last && /\d{4}\s*[–-]\s*\d{4}$|^\d{4}$/.test(last.years);
+    let status = "Not known";
+    if (isDead) status = "Died";
+    else if (a.team && !staff) status = "Active";
+    else if (best(c.P2032).length || staff || a.manager.length) status = "Retired";
+    else if (ended) { const y = +last.years.slice(-4); status = y < new Date().getFullYear() - 2 ? "Retired" : "No current club"; }
+
+    const now = new Date();
+    const today = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+    const age = isDead ? ageText(born, died) : born && today.y - born.y < 100 ? ageText(born, today) : "";
+    const l = e.labels;
+    return {
+      id, title, a, status, isDead, age, born, died, fromWikidata, articleFailed, staff,
+      name: l.en?.value || l.mul?.value || title || id,
+      description: e.descriptions?.en?.value || "",
+      country: list(countries), position: a.position || list(best(c.P413)), foot: list(best(c.P552)).replace(/right-handedness/i, "Right").replace(/left-handedness/i, "Left").replace(/ambidexterity/i, "Both"),
+      awards: awards.map(x => ({ name: label(x), year: yearOf(qualifier(x, "P585")) })).filter(x => x.name),
+      image: value(c.P18)
+    };
+  }
+
+  async function loadPhoto(p, pic, credit) {
+    let file = p.image;
+    if (!file && p.title) {
+      const d = await api(WIKIPEDIA, { action: "query", prop: "pageimages", piprop: "name", titles: p.title, redirects: 1 });
+      file = d.query.pages[0]?.pageimage;
+    }
+    if (!file) return void (credit.textContent = "No free photo of this player was found.");
+    const d = await api(COMMONS, { action: "query", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: 500, iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl", titles: "File:" + file });
+    const info = d.query.pages[0]?.imageinfo?.[0];
+    if (!info) return void (credit.textContent = "No free photo of this player was found.");
+    const m = info.extmetadata || {};
+    const by = parseHTML(m.Artist?.value || "").body;
+    by.querySelectorAll("[style*='display']").forEach(n => /display:\s*none/.test(n.getAttribute("style")) && n.remove());
+    const artist = clean(by).slice(0, 120) || "see the photo page";
+    const license = m.LicenseShortName?.value || "see the photo page";
+    const licenseUrl = m.LicenseUrl?.value || "";
+    pic.replaceChildren(el("img", { src: info.thumburl || info.url, alt: `Photo of ${p.name}` }));
+    credit.replaceChildren("Photo: ", el("a", { href: info.descriptionurl }, artist), ", ",
+      /^https?:/.test(licenseUrl) ? el("a", { href: licenseUrl }, license) : license);
+  }
+
+  async function loadHonours(p, box) {
+    let groups = [];
+    if (p.title) {
+      const s = await api(WIKIPEDIA, { action: "parse", page: p.title, prop: "sections", redirects: 1 });
+      const found = s.parse.sections.find(x => /^(honou?rs|achievements|titles)\b/i.test(x.line.replace(/<[^>]+>/g, "")));
+      if (found) groups = parseHonours((await api(WIKIPEDIA, { action: "parse", page: p.title, prop: "text", section: found.index, redirects: 1 })).parse.text);
+    }
+    if (!groups.length && p.awards.length) groups = [{ title: "Awards", items: p.awards.map(x => x.name + (x.year ? `: ${x.year}` : "")) }];
+    box.replaceChildren(...(groups.length ? groups.flatMap(g => [g.title ? el("h3", {}, g.title) : "", el("ul", { className: "honours" }, ...g.items.map(i => el("li", {}, i)))]).filter(Boolean)
+      : [el("p", { className: "muted" }, "No honours are listed in our sources.")]));
+  }
+
+  let playerRun = 0;
+  async function showPlayer(id) {
+    const run = ++playerRun, page = $("player");
+    const back = el("a", { className: "back", ...go("/") }, "← All players");
+    page.replaceChildren(back, el("p", { role: "status" }, "Loading player..."));
+    let p;
+    try {
+      p = await getPlayer(id);
+    } catch (e) {
+      if (run === playerRun && /no.such.entity|could not find an entity/i.test(e.message)) return page.replaceChildren(back, el("h1", {}, "Player not found"));
+      if (run === playerRun) page.replaceChildren(back, el("h1", {}, "Could not load this player"), el("p", {}, "Check your internet connection, then try again."),
+        el("button", { className: "primary", onclick: () => showPlayer(id) }, "Try again"));
+      return;
+    }
+    if (run !== playerRun) return;
+    if (!p) return page.replaceChildren(back, el("h1", {}, "Player not found"));
+
+    const { a } = p;
+    const facts = [
+      ["Full name", a.fullName], ["Status", p.status], [p.isDead ? "Age at death" : "Age", p.age],
+      ["Born", [p.born?.text, a.birthPlace].filter(Boolean).join(", ")], ["Died", p.died?.text],
+      ["Country", p.country], ["Position", p.position], [p.staff ? "Now" : "Team", a.team], ["Number", a.number], ["Height", a.height], ["Strong foot", p.foot]
+    ].filter(f => f[1]);
+    const pic = el("div", { className: "pic" }, initials(p.name)), credit = el("p", { className: "credit" }, "Loading photo...");
+    const honours = el("div", {}, el("p", { className: "muted" }, "Loading honours..."));
+
+    const senior = a.national.filter(r => r.team && !/\b(U-?\d\d|under-?\d\d|youth|olympic|B|amateur|schoolboys)\b/i.test(r.team));
+    const tiles = [["Club games", total(a.senior, "apps")], ["Club goals", total(a.senior, "goals")],
+      ["National team games", total(senior, "apps")], ["National team goals", total(senior, "goals")]].filter(t => t[1] !== null);
+    const wiki = p.title ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_")) : "";
+
+    page.replaceChildren(back, el("article", { className: "page" },
+      el("div", { className: "title" }, el("h1", {}, p.name), el("p", { className: "muted" }, p.description)),
+      el("aside", { className: "info", "aria-label": "Key facts" }, pic, credit,
+        el("dl", {}, ...facts.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))))),
+      el("div", { className: "text" },
+        el("h2", {}, "Bio"),
+        ...(a.bio.length ? a.bio.map(t => el("p", {}, t)) : [el("p", { className: "muted" }, p.articleFailed ? "The bio could not be loaded. Reload the page to try again." : "There is no English Wikipedia article for this player yet.")]),
+        el("h2", {}, "Stats"),
+        tiles.length ? el("ul", { className: "tiles" }, ...tiles.map(([k, n]) => el("li", {}, el("b", {}, n.toLocaleString("en")), k))) : el("p", { className: "muted" }, "Our sources do not have full totals for this player."),
+        tiles.length ? el("p", { className: "muted" }, p.fromWikidata ? "From Wikidata, and may be out of date." : "Club numbers usually count league games only.") : "",
+        el("h2", {}, "Teams"),
+        a.senior.length + a.national.length + a.youth.length + a.manager.length ? "" : el("p", { className: "muted" }, "No teams are listed in our sources."),
+        careerTable("Clubs", a.senior), careerTable("National teams", a.national), careerTable("Youth teams", a.youth, false), careerTable("As a manager or coach", a.manager, false),
+        el("h2", {}, "Honours"), honours,
+        el("h2", {}, "Sources"),
+        wiki ? el("p", {}, "Bio, teams, stats and honours: ", el("a", { href: wiki }, `"${p.title}" on Wikipedia`), ", shortened, used under ", el("a", { href: "https://creativecommons.org/licenses/by-sa/4.0/" }, "CC BY-SA 4.0"), ".") : "",
+        el("p", {}, "Other facts: ", el("a", { href: "https://www.wikidata.org/wiki/" + p.id }, "Wikidata"), "."))));
+
+    loadPhoto(p, pic, credit).catch(() => { credit.textContent = "The photo could not be loaded."; });
+    loadHonours(p, honours).catch(() => { honours.replaceChildren(el("p", { className: "muted" }, "The honours could not be loaded.")); });
+  }
+
+   
+
+  let homeScroll = 0, onHome = true;
+  function route(path) {
+    const m = path.match(/^\/player\/(Q\d+)$/);
+    if (m) {
+      if (onHome) homeScroll = lastScroll;
+      onHome = false;
+      $("home").hidden = true;
+      $("player").hidden = false;
+      scrollTo(0, 0);
+      showPlayer(m[1]);
+    } else {
+      playerRun++;
+      $("player").hidden = true;
+      $("player").replaceChildren();
+      $("home").hidden = false;
+      if (!onHome) scrollTo(0, homeScroll); 
+      onHome = true;
+    }
+  }
+  let lastScroll = 0;
+  addEventListener("scroll", () => { if (onHome && !$("home").hidden) lastScroll = scrollY; }, { passive: true });
+
+  async function start() {
+    history.scrollRestoration = "manual";
+    try {
+      meta = await loadFile("meta");
+    } catch (e) {
+      $("status").textContent = "The player list could not be loaded. Reload the page to try again.";
+      return;
+    }
+    $("total").textContent = `${meta.total.toLocaleString("en")} players from A to Z, active and retired`;
+    list.order = Object.keys(meta.counts).filter(l => l !== "other").concat(meta.counts.other ? "other" : []);
+    $("letters").append(...list.order.map(l => {
+      const b = el("button", { type: "button", onclick: () => { $("q").value = ""; closeSearch(); openLetter(l); } }, letterName(l));
+      b.dataset.letter = l;
+      if (l === "other") b.setAttribute("aria-label", "Names that do not start with A to Z");
+      return b;
+    }));
+    $("q").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(searchNames, 250); });
+    $("search").addEventListener("submit", e => { e.preventDefault(); searchGemini(); });
+    document.addEventListener("click", e => {
+      const link = e.target.closest("a[data-go]");
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const path = link.getAttribute("data-go");
+      history.pushState(null, "", path === "/" ? location.pathname : "#" + path);
+      route(path);
+    });
+    addEventListener("popstate", () => route(location.hash.slice(1)));
+    const saveKey = () => {
+      const key = $("key").value.trim();
+      if (!key) return;
+      localStorage.setItem(KEY, key);
+      $("key").value = "";
+      $("keybox").hidden = true;
+      $("status").textContent = "Key saved. Press Search with Gemini.";
+    };
+    $("keysave").addEventListener("click", saveKey);
+    $("key").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); saveKey(); } });
+    $("keyreset").addEventListener("click", e => { e.preventDefault(); localStorage.removeItem(KEY); showKeybox(); });
+    route(location.hash.slice(1));
+    openLetter(list.order[0]);
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) { $("q").value = q; searchNames(); }
+  }
+  start();
+})({ url: "", dataUrl: "data/" });
 </script>
 <script data-goatcounter="https://messigoat.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
